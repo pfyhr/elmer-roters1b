@@ -74,19 +74,21 @@ def main() -> None:
         r_mm = [p[0] * 1000.0 for p in pts]
         z_mm = [p[1] * 1000.0 for p in pts]
 
-        tri = mtri.Triangulation(r_mm, z_mm)
+        # plot the axisymmetric (r,z) half-section "lying down": z horizontal,
+        # r vertical — a landscape frame with upright labels.
+        tri = mtri.Triangulation(z_mm, r_mm)
 
-        fig, ax = plt.subplots(figsize=(8, 6), dpi=120)
+        fig, ax = plt.subplots(figsize=(9, 4.2), dpi=120)
         cf = ax.tricontourf(tri, bmag, levels=COLOR_LEVELS, cmap='viridis')
-        cbar = fig.colorbar(cf, ax=ax)
+        cbar = fig.colorbar(cf, ax=ax, fraction=0.046, pad=0.02)
         cbar.set_label('|B| [T]')
         cbar.set_ticks(np.linspace(COLOR_VMIN_T, COLOR_VMAX_T, 5))
 
         ax.set_aspect('equal')
-        ax.set_xlim(0.0, 105.0)
-        ax.set_ylim(-105.0, 255.0)
-        ax.set_xlabel('r [mm]')
-        ax.set_ylabel('z [mm]')
+        ax.set_xlim(-105.0, 255.0)
+        ax.set_ylim(0.0, 105.0)
+        ax.set_xlabel('z [mm]')
+        ax.set_ylabel('r [mm]')
         ax.set_title(f'Roters1b |B| field, displacement = {ref_mm:.2f} mm')
         ax.grid(True, alpha=0.15)
 

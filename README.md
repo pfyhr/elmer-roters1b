@@ -48,15 +48,17 @@ That runs the whole pipeline end-to-end (~minutes). Outputs land in `figures/`,
 
 ## Pipeline (what `run.sh` does, in order)
 
-```
-roters1b.fem ──> nonlinear_sweep.py ──> nonlinear_sweep_results.json, results_nonlinear/*.vtu
-  (per displacement: build_mesh.py → gmsh → ElmerGrid → write SIF → ElmerSolver → parse)
-force_reference_frame0.png ──> extract_reference_force.py ──> reference_force_data.json
-  ↓ (sweep + references)
-true_coenergy_force.py ──> true_coenergy_force.json        # the physics fix + RMSE vs refs
-export_bfield_animation.py ──> bfield_animation.gif        # |B| as the armature pulls in
-make_roters_figs.py ──> figures/roters1b_{before,after}.svg, fluxmap.png
-```
+1. **`nonlinear_sweep.py`** — per displacement: `build_mesh.py` → gmsh →
+   ElmerGrid → write SIF → ElmerSolver → parse.
+   → `nonlinear_sweep_results.json`, `results_nonlinear/*.vtu`
+2. **`extract_reference_force.py`** — digitise the Roters textbook markers +
+   FEMM line from `force_reference_frame0.png`. → `reference_force_data.json`
+3. **`true_coenergy_force.py`** — the physics fix: force from true nonlinear
+   co-energy, with RMSE vs both references. → `true_coenergy_force.json`
+4. **`export_bfield_animation.py`** — |B| as the armature pulls in.
+   → `bfield_animation.gif`
+5. **`make_roters_figs.py`** — deck figures.
+   → `figures/roters1b_{before,after}.svg`, `fluxmap.png`
 
 Auxiliary (not in `run.sh`): `weighted_stress_postprocess.py` (alternative Maxwell-stress
 force metric), `diagnose_and_report.py` (jagged-force diagnostic + notebook),
