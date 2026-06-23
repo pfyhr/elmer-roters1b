@@ -1,5 +1,7 @@
 # Roters 1b — an agent-reproduced solenoid force benchmark (Elmer)
 
+![|B| field as the armature pulls in](docs/roters1b_bfield.gif)
+
 A small, fully scripted reproduction of the **Roters 1b** plunger/solenoid
 electromagnet — a classic textbook example (H.C. Roters, *Electromagnetic Devices*)
 that is also shipped as a [FEMM](https://www.femm.info) example. The pipeline builds
