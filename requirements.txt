@@ -1,0 +1,7 @@
+# Python deps for the Roters 1b reproducibility pipeline.
+# External binaries (NOT pip-installable) are also required — see README:
+#   gmsh, ElmerGrid, ElmerSolver, and (optional) ImageMagick `convert`, ffmpeg.
+numpy
+matplotlib
+meshio
+Pillow
