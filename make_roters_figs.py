@@ -4,7 +4,7 @@
   3) roters1b_fluxmap.png  -- FEM |B| at the closed gap, rotated 90° CCW
      (axisymmetric: flux lines = contours of r*A).
 """
-import os, json, numpy as np, meshio
+import os, glob, json, numpy as np, meshio
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, matplotlib.tri as mtri
 HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
@@ -58,7 +58,20 @@ fig.tight_layout(); fig.savefig(OUT + "roters1b_after.svg", bbox_inches="tight")
 print("saved roters1b_after.svg")
 
 # ---------- 3) flux map: FULL cross-section (mirror about r=0), rotated 90° CCW ----------
-m = meshio.read(HERE + "results_nonlinear/disp_m0p00mm.vtu")
+def tag(disp_mm):  # same filename convention the sweep/animation use
+    return f"disp_{disp_mm:+.2f}mm".replace("+", "p").replace("-", "m").replace(".", "p")
+
+# Pick the closed-gap frame (smallest reference displacement) from whatever the
+# sweep actually produced — don't hard-code a filename that may only exist as a
+# stale leftover on the dev box (fresh-machine reproducibility).
+closed = min(sweep, key=lambda p: p["ref_disp_mm"])
+vtu = HERE + f"results_nonlinear/{tag(closed['disp_mm'])}.vtu"
+if not os.path.exists(vtu):
+    cands = sorted(glob.glob(HERE + "results_nonlinear/*.vtu"))
+    if not cands:
+        raise SystemExit("no results_nonlinear/*.vtu found — run nonlinear_sweep.py first")
+    vtu = cands[0]
+m = meshio.read(vtu)
 pts = m.points[:, :2]; x, y = pts[:, 0], pts[:, 1]
 B = np.asarray(m.point_data["b"]); Bmag = np.hypot(B[:, 0], B[:, 1])
 A = np.asarray(m.point_data["potential"]).ravel()
